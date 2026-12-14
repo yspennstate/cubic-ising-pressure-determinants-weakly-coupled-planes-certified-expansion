@@ -1,0 +1,739 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor,booktabs}
+\definecolor{ink}{HTML}{153444}
+\definecolor{teal}{HTML}{036B66}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={The cubic Ising pressure: determinants, weakly coupled planes and a certified expansion}]{hyperref}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2.5em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Kp}{K_{\rm pl}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv #1}}
+\title{The cubic Ising pressure: determinants, weakly coupled planes\\ and a certified expansion}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove three results on the pressure of the nearest-neighbour Ising model on $\Z^3$. First, no normalized
+Kac--Ward half-log-determinant with contractive turn matrices reproduces the high-temperature series: once the orders
+$t^4$ and $t^6$ match, the coefficient of $t^8$ is at most $2433/16$, while the true value is $375/2$. The proof reduces
+to a finite certificate in exact rational arithmetic. Second, for square-lattice planes at their critical coupling joined
+by a weak vertical coupling $g$, the excess pressure is $A|g|^{8/7}(1+o(1))$ with $0<A<\infty$; the exponent is the
+classical crossover prediction, and we prove it and represent the amplitude through planar spin correlations. Third, at
+equal couplings the Lee--Yang moments give explicit enclosures of the pressure at every temperature, including the
+critical one, and computable tests on either side of the critical coupling.
+\end{abstract}
+
+\section{Introduction}
+Onsager's solution of the square-lattice Ising model expresses the pressure as an integral of a logarithm over the
+Brillouin zone, and the Kac--Ward determinant gives the same formula as a half-log-determinant of a turn operator on
+directed edges. Whether anything of this kind exists for the simple cubic lattice is a classical question. For
+horizontal coupling $K$, vertical coupling $g$ and field $h$, write
+\[
+ p(K,g,h)=\lim_{\Lambda\uparrow\Z^3}\frac{1}{|\Lambda|}
+ \log\sum_{\sigma\in\{\pm1\}^\Lambda}
+ \exp\left(K\!\sum_{xy\parallel e_1,e_2}\!\sigma_x\sigma_y
+ +g\!\sum_{xy\parallel e_3}\!\sigma_x\sigma_y+h\!\sum_x\sigma_x\right).
+\]
+Bonds are counted once. Take boxes with free or periodic boundary conditions. Deleting the seams changes the log partition function by at most their total absolute coupling, which also gives existence by tiling. The principal target is $p_3(K)=p(K,K,0)$ for every $K\ge0$.
+
+We prove three results about $p$; none of them gives a closed form for $p_3$, which remains open.
+
+\emph{A determinant obstruction.} The high-temperature series of $p_3$ in $t=\tanh K$ is known to many orders; its
+coefficients are those of Arisue and Fujiwara \cite{af}. Theorem~\ref{no} shows that no normalized half-log-determinant
+of $I-tT$, where $T$ is a nonbacktracking turn operator with turn matrices of norm at most one, matches this series to
+order $t^8$, even if the matrices, their size, the spatial period and a mixing law depend on $t$. Matching the orders
+$t^4$ and $t^6$ forces every short closed walk to carry trace $-1$, which makes the turns unitary and imposes exact
+relations around every square and every $2\times1$ rectangle. A finite certificate then bounds the eighth coefficient by
+$2433/16=152.06\ldots$, against the true $375/2$. In two dimensions the Kac--Ward determinant with scalar turns of
+modulus one is exact for planar graphs \cite{cim}, so the obstruction is a statement about what fails in three dimensions.
+
+\emph{Weakly coupled critical planes.} Put $\Kp=\tfrac12\log(1+\sqrt2)$, the critical coupling of the square lattice.
+We prove (Theorem~\ref{joint}) that
+\[
+ p(\Kp,g,0)-p(\Kp,0,0)=A|g|^{8/7}+o(|g|^{8/7}),\qquad 0<A<\infty ,
+\]
+together with a joint scaling limit in the temperature, the vertical coupling and the field. In words: a weak vertical
+coupling between critical planes is felt on the length scale $|g|^{-4/7}$, on which one vertical bond per site carries
+two planar spins of dimension $1/8$, and the pressure gain is one unit of free energy per area of that size. The exponent
+is the classical crossover prediction of Abe \cite{abe} and Suzuki \cite{suzuki}, $2/\gamma$ with $\gamma=7/4$ the planar
+susceptibility exponent, confirmed numerically for bilayers \cite{bilayer} and for weakly coupled planes
+\cite{moodie}. The rigorous work closest to ours is that of Borel, Procacci, Sanchis and Silva \cite{bpss}, who bound the
+critical curve of the anisotropic model from below; in particular they treat the critical interlayer coupling as the in-plane
+coupling increases to its critical value, that is, for planes above their critical temperature. Our proof uses the planar
+scaling limits of Chelkak, Hongler and Izyurov \cite{chi} at criticality and of Park \cite{park} on the ordered side,
+crossing bounds for the critical Fortuin--Kasteleyn (FK) random-cluster representation of the Ising model \cite{rsw}, and the Griffiths inequalities. At zero vertical coupling
+the field direction reduces to the planar critical model in a field, where Camia, Garban and Newman proved
+$M(h)\asymp h^{1/15}$ \cite{cgn} and Camia, Jiang and Newman identified the correlation length $h^{-8/15}$
+\cite{cjn}. With $b=0$ and $\lambda=0$, Theorem~\ref{joint} gives the free-energy asymptotic $p(\Kp,0,h)-p(\Kp,0,0)\sim B\,h^{16/15}$ for a constant $B>0$; up to constants this also follows by integrating $M(h)\asymp h^{1/15}$. The $8/7$ singularity
+also excludes a second class of log-determinant formulas (Section~\ref{sec:second}).
+
+\emph{Equal couplings.} By the Lee--Yang theorem \cite{ly} the pressure at every $K$ is determined by the moments of the
+zero distribution on the unit circle, and these moments are explicit local polynomials in $e^{-2K}$. Section~\ref{sec:all}
+turns this into finite enclosures. For every $m\ge1$ the first $2m-1$ moments give upper and lower bounds on $p_3(K)$ of
+width at most $1/m$, at every $K$ including the critical one. A positive dyadic series converges
+to $p_3$ whose partial sum at the dyadic level $N$ has error at most $2/N$, and $N$ times this error tends to the spontaneous magnetization
+(Theorem~\ref{positive}). Using the sharpness of the phase transition \cite{sharp}, the infrared bound \cite{ir} and
+Raoufi's description of the free state \cite{raoufi}, we obtain computable tests that bracket the critical coupling
+from both sides (Section~\ref{sec:tests}). None of these arguments assumes a value of the critical coupling or of the
+isotropic anomalous dimension.
+\newpage
+\section{An isotropic determinant obstruction}
+Put $t=\tanh K$, $P(t)=p_3(K)-\log 2-3\log\cosh K$. A state is a directed lattice edge. For each incoming direction $i$ and outgoing direction $j\ne-i$ at $x$, choose a complex matrix $U_{xij}$ of operator norm at most one. Use a common finite block size within an environment. The directions are the six signed coordinate vectors. Multiply the matrices in traversal order, including the turn closing the walk. Write $\tau$ for normalized matrix trace averaged over translations in a period cell and over any probability mixture of environments. The dimensions may vary between environments.
+
+Let $\mathcal W_n$ be the closed oriented length-$n$ walks starting at the origin with no immediate reversals, including at the join. Define
+\begin{equation}
+ W(t)=-\frac12\sum_{n\ge1}\frac{t^n}{n}\sum_{w\in\mathcal W_n}\re\tau(U_w).
+ \label{walk}
+\end{equation}
+For periodic turns this is the real half-log-determinant of $I-tT$, averaged over Bloch momentum and divided by the number of sites in the cell and the internal dimension. Here $T$ is the turn operator on directed edges, with zero blocks for reversals. The trace-log expansion and Fourier orthogonality impose closure in the covering lattice. The bound $6\cdot5^{n-1}$ on walk counts gives absolute convergence for $|t|<1/5$ uniformly in all choices.
+
+\begin{theorem}\label{no}
+Even if the turns, period, internal dimension and mixing law depend arbitrarily on $t$,
+\[
+ \limsup_{t\downarrow0}\frac{W(t)-3t^4-22t^6}{t^8}
+ \le\frac{2433}{16}<\frac{375}{2}
+ =\lim_{t\downarrow0}\frac{P(t)-3t^4-22t^6}{t^8}.
+\]
+\end{theorem}
+The normalization and the bond factor $t$ in \eqref{walk} are part of the hypothesis. Signed sums, logarithms of sums of Pfaffians, larger turn amplitudes, modified prefactors and general integral representations are outside this conclusion.
+
+\subsection{The actual coefficients}
+On a torus with lengths exceeding ten, summing spins after expanding each bond leaves the polynomial of even edge sets, once $2^{|\Lambda|}(\cosh K)^{3|\Lambda|}$ is removed. Simple polygons per site at lengths $4,6,8$ number $3,22,207$. One can count oriented paths starting at zero, retaining unused vertices until the final return and dividing by $2n$. The respective rooted counts are $24,264,3312$. At degree eight the other sets consist of two distinct edge-disjoint squares. Their decomposition is unique even if they meet at a vertex. Each square shares a bond with twelve others. For $N$ sites, passing to the logarithm therefore gives
+\[
+ 207N+\binom{3N}{2}-18N-\tfrac12(3N)^2=\tfrac{375}{2}N.
+\]
+Here is a direct convergence check. On any finite simple graph of degree at most six let $F_G$ denote its even-subgraph polynomial. Decompose according to the connected component meeting a fixed vertex $v$, obtaining
+\[
+ F_G=F_{G-v}+\sum_{C\ni v} t^{|E(C)|}F_{G-V(C)}
+\]
+over nonempty connected even subgraphs. There are at most $6^n$ possibilities of $n$ edges by an Euler tour and each uses at most $n$ vertices. For $|t|\le1/24$ induction over vertices gives
+$|F_G/F_{G-v}-1|\le\sum_{n\ge3}6^n|t|^n2^{n-1}\le1/8$.
+Indeed each further deletion in $G-v$ costs at most a factor two by induction. The average of the principal logarithms of these ratios is uniformly bounded. Vitali's theorem and convergence on the real axis now justify the coefficients.
+\subsection{Reduction to exact short-loop relations}
+Freeze the data at each $t$ and denote the coefficients of \eqref{walk} by $w_n(t)$. Odd terms vanish. Every cyclically nonbacktracking closed walk of length four or six is simple, since a repeated vertex gives two closed segments each of length at least four. Hence $w_4\le3$ and $w_6\le22$. The eighth coefficient is uniformly bounded and the remaining tail is $O(t^{10})$. Along a sequence attaining a finite limsup both deficits must vanish. If the limsup is $-\infty$ there is nothing to prove.
+
+For precision when the dimensions vary, pass to a diagonal subsequence on all words in the countably many turns and their adjoints. Their averaged normalized traces converge to a translation-invariant positive tracial functional $\tau_*$ on the free unital star algebra. It satisfies $\tau_*(X^*U^*UX)\le\tau_*(X^*X)$, and the same for adjoints. Quotient by the zero seminorm vectors and complete in the inner product $\tau_*(X^*Y)$. Left multiplication gives contractions, and zero seminorm elements act by zero since the null space is also a right ideal by traciality and the same inequalities. On this represented algebra the trace is faithful.
+
+Each short loop must have real trace $-1$, since every individual deficit is nonnegative and the list at the origin is finite. Translation invariance extends the conclusion to every site. Thus its product $V$ equals $-I$ by
+$\tau_*((I+V)^*(I+V))\le2+2\re\tau_*(V)=0$.
+Each factor is unitary. Indeed a last factor $U$ obeys $I=V^*V\le U^*U\le I$ and traciality gives $UU^*=I$ by faithfulness. Rotate the loop to place each turn last. Every right angle occurs on a square and every straight turn on a $2$ by $1$ rectangle.
+
+\subsection{Finite certificate for the eighth coefficient}
+Define $S=\tfrac18\sum_{w\in\mathcal W_8}\re\tau_*(U_w)$ so that the limiting eighth coefficient is $-S/2$. The appendix includes the verification code. All counts are exact.
+
+Work in $D=\{0,1,2\}^3$. Take one representative per oriented cycle up to cyclic rotation, keeping translations inside $D$. A length-eight walk of coordinate spans $s_i$ receives weight
+\[
+ \frac{1}{q\prod_{i=1}^3(3-s_i)},\qquad
+ q=2\ \text{for a twice-traversed square},\quad q=1\ \text{otherwise}.
+\]
+Indeed the number of possible translations is the product in the denominator, and the number of distinct rootings is $8/q$. A shorter period must itself close and divide eight, leaving only length four. Translation invariance makes this weighting exact. The table is also obtainable by listing direction sequences of length eight, rejecting reversals, nonclosure and reversal at the join, and dividing rooted counts by eight.
+\begin{center}
+\begin{tabular}{lrrrrrrr}\toprule
+Sorted spans&011&012&022&111&112&013&Total\\\midrule
+Oriented weight&3&12&54&36&456&12&573\\\bottomrule
+\end{tabular}
+\end{center}
+Only the last span type lies outside the box, contributing at least $-12$.
+
+View a turn as an edge between directed-edge states. Gauge the turns on a spanning forest of the underlying undirected state graph to identities by choosing a unitary basis change at each state along the forest. Products around closed paths change by conjugation. Assign a separate free unitary generator to each remaining turn. Encode the central sign $-I$ by the letter $0$ and inverse letters by negation. For each oriented simple four- or six-cycle form the relation $-U_w=I$. Cancel adjacent inverse letters and collect signs modulo two. Whenever a generator occurs once in a relation, rotate it to the front and solve for it by inversion of the remaining word, substituting everywhere. These are identities for any actual solution. Discarding any unused equations only relaxes constraints.
+
+Reduce each eighth-order word the same way. Strip off its sign, cancel cyclic inverses and take the least cyclic rotation of the word or its inverse. These operations preserve the real trace. Sum signed weights for each resulting class. With the deterministic ordering in the certificate the empty class has coefficient $-167/4$ and the sum of absolute nonempty coefficients is $1285/4$. A stronger estimate uses the incompatibility between making three traces simultaneously $-1$. Let $C[w]$ denote the signed coefficient of a nonempty reduced class, retaining only nonzero coefficients. The empty and nonempty totals above and the omitted walks give the preliminary bound $S\ge-375$.
+
+For a cyclic rotation of a representative $w$ split its letters into $uv$. Let $[u],[v]$ be their reduced trace classes. If all three classes have nonzero coefficients with
+$C[w]C[[u]]C[[v]]>0$, put $U=\operatorname{sgn}(C[[u]])u$ and $V=\operatorname{sgn}(C[[v]])v$, evaluating the words as unitaries. The three signed traces have sum
+\[
+ \re\tau_*(U+V+UV)\ \ge\ -3/2
+\]
+by expanding $\|I+U+V^*\|_2^2\ge0$. The split is performed on unsigned representatives after the central signs have been collected. Ordinary inverse cancellation and cyclic reduction of the two pieces preserve their real traces. Charging an amount $q$ to each of the three absolute coefficients thus improves the preliminary lower bound by $3q/2$. Repeat only while the total charged against each class, counting repetitions, does not exceed its absolute coefficient.
+
+The triangle verification block of \texttt{scripts/B00.py} lists 22 such splits, each by class index, rotation, split position and four times the charge. It checks the signs and all remaining budgets with exact rational arithmetic. Their total charge is $189/4$. Consequently
+\[
+ S\ge-375+\tfrac32\cdot\tfrac{189}{4}=-\tfrac{2433}{8},
+ \qquad -S/2\le\tfrac{2433}{16}.
+\]
+This proves Theorem~\ref{no}. The reductions and split verification are the computer-assisted step. No numerical optimization output is required for verification. In particular the gap is at least $567/16=35.4375$ in the scaled eighth-order limit.
+
+\subsection{Cost of summing determinants}
+A consequence applies even to cancellations among many terms. On a cubic torus of side $L\ge 11$ and $V=L^3$, let complex numbers $D_j$ have moduli
+\[
+ |D_j|=|\det(I-tT_j)|^{1/(2r_j)},
+\]
+where $T_j$ has contractive nonbacktracking turn blocks of size $r_j$ as above, now arbitrary at each site of the torus. For each sufficiently small fixed $t>0$, suppose
+\[
+ \lim_{L\to\infty} V^{-1}\log\left|\sum_j a_jD_j\right|=P(t).
+\]
+Then
+\[
+ \liminf_{L\to\infty}\frac{1}{V}\log\sum_j |a_j|
+ \ \ge\ (\tfrac{567}{16}-o(1))t^8\qquad(t\downarrow0).
+\]
+Indeed the trace expansion through degree eight agrees with the periodic extension, since a walk of that length cannot wind. The difference is uniformly $O(t^{10})$ by counting walks. Theorem~\ref{no} is uniform over all the allowed choices by its sequence proof. Applying the triangle inequality with the largest term modulus proves the bound. Thus if each coefficient is at most $\exp(o(V))$ uniformly in $j$, exponentially many terms are necessary. This statement is restricted to the indicated determinant moduli. In particular it gives no bound on general algorithms for evaluating the pressure.
+
+\section{Pressure near a stack of critical planes}\label{sec:planes}
+We next keep the three couplings distinct enough to probe how a plane interacts with its neighbors. The argument uses only positive couplings and planar results. It does not extrapolate an exponent from a finite-volume fit.
+
+\begin{theorem}\label{joint}
+For fixed $\lambda,b\ge0$ and $u\in\R$, let $K_a=\Kp+\lambda a$ and
+\[
+ D_a(b,u)=p(K_a,b a^{7/4},u a^{15/8})-p(K_a,0,0).
+\]
+There exists a finite limit $\Psi_\lambda(b,u)=\lim_{a\downarrow0}a^{-2}D_a(b,u)$. It is positive if $(b,u)\ne(0,0)$, even in $u$, and satisfies
+\[
+ \Psi_{s\lambda}(s^{7/4}b,s^{15/8}u)=s^2\Psi_\lambda(b,u)\qquad(s>0).
+\]
+In particular, writing $A=\Psi_0(1,0)$,
+\begin{equation}
+ p(\Kp,g,0)-p(\Kp,0,0)=A|g|^{8/7}+o(|g|^{8/7}).
+ \label{eight}
+\end{equation}
+\end{theorem}
+Global spin flip permits $u\ge0$. At zero field, flipping every other layer changes the sign of $g$ with no horizontal cost. The scaling exponents follow from the planar spin dimension $1/8$. Each vertical bond inserts one spin in each of two independent planes at the reference point.
+
+\subsection{Planar inputs and finite stacks}
+We state the precise planar facts used.
+\begin{itemize}
+\item In a fixed bounded smooth simply connected domain with exterior plus spins, planar spin correlations at $k$ distinct interior points, multiplied by $a^{-k/8}$ on mesh $a$, converge to finite limits. At $\lambda=0$ use Chelkak, Hongler and Izyurov \cite[Thm.~1.2]{chi}. For $\lambda>0$ use Park \cite[Thm.~1]{park}, with lattice rotated, $\delta=a/\sqrt2$ and $m=-2\sqrt2\,\lambda$ in the convention $K_a=\Kp-m\delta/2$. We include the lattice normalization in the limiting functions. The critical plus one-point function is positive in the interior.
+\item The probability of an open FK circuit separating two concentric squares of fixed distinct relative sizes is bounded below uniformly in the mesh at $\Kp$. This follows by gluing four rectangle crossings with positive association \cite[Thm.~1]{rsw}. It holds in a free square containing the annulus, and for all $K_a\ge\Kp$ by monotonicity.
+\end{itemize}
+We use the Griffiths inequalities in their usual ferromagnetic form. Expectations of spin products are nonnegative and increase with each nonnegative coupling or field. For example the covariance of two monomials is half the expectation of the product of their replica differences. In variables $(\sigma+\sigma')/2,(\sigma-\sigma')/2$, each difference and the doubled Boltzmann factor expand with nonnegative coefficients. Under independent uniform replica spins every monomial has nonnegative expectation. Differentiation gives the asserted monotonicity. Sending a field to infinity pins a spin plus.
+
+Fix a physical square of side $R$, a number $H\ge2$ of layers and $0<\epsilon<1/8$. Use lattice tiles of side $L=\lfloor R/a\rfloor$, centering at a lattice site, with the harmless half-mesh asymmetry when $L$ is even. In the square use a concentric core $C$ of side $(1-4\epsilon)R$ and a smooth simply connected domain $\Omega$ containing the square of side $(1-2\epsilon)R$ and lying inside the square of side $(1-\epsilon)R$. A rounded square suffices. Denote by $C_a$ the lattice points in $C$. Take $H$ independent plus planes on $\Omega$ at $K_a$. For the discrete approximation use precisely the exterior-plus convention of the planar theorem. Let
+\begin{align*}
+ X_a&=\sum_{j=1}^{H-1}\sum_{x\in C_a}
+ \left(b a^{7/4}\sigma_{x,j}\sigma_{x,j+1}
+       +u a^{15/8}\sigma_{x,j}\right),\\
+ F_a(b,u)&=\frac{1}{L^2 H}\log\E_{\Omega,+}\exp X_a,\qquad
+ f_a=\frac{|C_a|(H-1)}{L^2H}\longrightarrow
+ f=(1-4\epsilon)^2(1-1/H).
+\end{align*}
+The field is deliberately applied only at the lower endpoint of each retained bond.
+
+\begin{lemma}\label{finite}
+For fixed $R,H,\epsilon,\lambda$, $a^{-2}F_a(b,u)$ has a finite limit, locally uniformly in the two nonnegative strengths.
+\end{lemma}
+\begin{proof}
+A center spin in a disk of lattice radius $r\le R/a$ with plus exterior has expectation at most $C_{\lambda,R}r^{-1/8}$. Indeed compare by monotonicity to coupling $\Kp+\lambda R/r$ and apply the one-point theorem in a unit disk of mesh $1/r$. Increase the constant for bounded radii.
+
+Expand $\E X_a^k$. For each ordered choice of the $k$ types of insertion and layer indices, write the spatial sum as a cell integral, with one area factor $a^2$ per insertion. The remaining factors are $a^{-1/8}$ per spin. Away from coincidences and boundaries the product over layers converges by the planar theorem. For a precise domination, integrate over a fixed slightly enlarged core within $\Omega$, using nearest-site cells and the indicator that the representative belongs to $C_a$. Let $d_i$ be the minimum of $1$, the distance to $\partial\Omega$, and the distances to the other $k-1$ continuum insertion points. Whenever $d_i\ge 32a$, surround the representative in each incident layer by a disk of lattice radius $\lfloor d_i/(8a)\rfloor$ and pin the first exterior ring plus. The disks and their rings are disjoint for distinct such insertions in the same layer, and contain no other insertion. Pinning increases the moment. The center factors now separate, and the remaining monomial has expectation at most one. When $d_i<32a$ use the trivial bound separately for each spin. This covers repeated lattice representatives. The normalized integrand without strengths is bounded by
+\[
+ C^k\prod_{i=1}^k d_i^{-1/4}.
+\]
+Its squared integral is at most $C_1^k k^k$. To see this, bound each $d_i^{-1/2}$ by a constant plus $\sum_{j\ne i}|x_i-x_j|^{-1/2}$, using the fixed distance to the boundary. Expand with at most $k^k$ terms. Each variable has at most one outgoing edge. Integrate vertices of indegree zero first, at bounded cost per vertex. On each remaining directed cycle integrate one vertex by Cauchy--Schwarz, using local integrability of $|x|^{-1}$ in two dimensions, then remove the resulting paths. This also treats two-cycles.
+
+Consequently every moment converges and is bounded in absolute value by $C_2^k k^{k/2}$ on compact sets of strengths, after summing over the insertion types. This implies convergence of the exponential series locally uniformly, since $k!$ dominates that bound. The expectation is at least one by positivity of spin moments. Taking the real logarithm and using $aL\to R$ proves the claim.
+\end{proof}
+
+\subsection{From one tile to the thermodynamic pressure}
+The key estimate controls the price of changing boundaries \emph{in the pressure increment}. An ordinary surface bound of order $1/L$ would be too large.
+\begin{lemma}\label{tilelemma}
+For each fixed $\epsilon$ there is $c_\epsilon<\infty$ independent of $R,H$ such that for all sufficiently small $a$,
+\begin{equation}
+ F_a(b,u)-c_\epsilon/L^2\ \le\ D_a(b,u)\ \le\ F_a(b/f_a,u/f_a).
+ \label{sandwich}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the upper bound take a torus tiled by the $L$ by $L$ by $H$ boxes. Retain only the indicated bonds and fields in each tile and divide both strengths by $f_a$. Averaging this array over translations gives the uniform array. Joint convexity of log partition function bounds the uniform increment by the patterned one. Pin all sites outside the copies of $\Omega$ plus, in both reference and perturbed systems. This raises the increment by monotonicity, either by interpolation or by expanding the exponential of the perturbation in spin monomials. The remaining interiors factor exactly, giving the upper bound after taking the thermodynamic limit.
+
+For the lower bound first remove unretained perturbations. Cut the horizontal seams between tiles in both systems. Both operations decrease the increment by the same monotonicity. We are left with the expectation of $\exp X_a$ in independent free square layers. In each layer use the FK representation with cluster weight two, bond probability $1-e^{-2K_a}$ and independent fair cluster signs. Require an open circuit surrounding $C_a$ in the square annulus strictly between $C$ and the square of side $(1-2\epsilon)R$, leaving room for a lattice collar on each side. Require the selected circuit to have sign plus. This event in all layers has probability at least $(\rho_\epsilon/2)^H$ by the crossing bound.
+
+Here the circuit is selected from the outside, so that interior bonds are unexamined. Explicitly, explore the dual cluster of the exterior face using dual edges crossing closed primal bonds in the outer square of the chosen annulus. On a surrounding open circuit event it cannot reach the inner square. Every edge separating reached and unreached faces is exposed and open. They form an even edge set, since the status changes an even number of times around each vertex. A generic arc from the center to infinity crosses that set oddly. In a decomposition into simple cycles, at least one therefore surrounds the center and, by the untouched inner collar, the entire core. Select one deterministically. No strictly interior edge of this cycle has been queried, since the exterior exploration could not cross the open circuit. The exploration may be declared successful whenever it produces such a circuit in the buffer, an event containing the crossing construction. Condition only on the exploration transcript and the selected cluster sign, without any extra information from the crossing construction. With the circuit wired, the interior FK weight factors from the exterior since only interior clusters missing the circuit count as additional clusters. Giving the circuit spin plus therefore gives the plus Ising law inside it. Planes are independent under these separate explorations.
+
+For any such circuits, pinning their sites plus in the $\Omega$ reference planes gives these same interior spin laws. It increases $\E_{\Omega,+}\exp X_a$ by the nonnegative monomial expansion. Since the integrand is positive even on the discarded event, the free expectation is at least $(\rho_\epsilon/2)^H\E_{\Omega,+}\exp X_a$. Taking the logarithm proves \eqref{sandwich} with $c_\epsilon=\log(2/\rho_\epsilon)$.
+\end{proof}
+
+\subsection{Closing the two limits}
+Fix $\lambda,b,u$. Lemmas~\ref{finite} and \ref{tilelemma} at fixed tile parameters yield
+\[M=\limsup_{a\downarrow0}a^{-2}D_a(2b,2u)<\infty.\]
+This $M$ depends only on the infinite-volume problem. Now take any tile parameters for which $f>1/2$. By convexity along the ray, for all sufficiently small $a$,
+\[
+ 0\le F_a(b/f_a,u/f_a)-F_a(b,u)
+ \le (f_a^{-1}-1)F_a(2b,2u)
+ \le(f_a^{-1}-1)(D_a(2b,2u)+c_\epsilon/L^2).
+\]
+Since $a^{-2}F_a(b,u)$ converges, the difference of limsup and liminf of $a^{-2}D_a(b,u)$ is bounded by
+\[
+ \frac{c_\epsilon}{R^2}+(f^{-1}-1)\left(M+\frac{c_\epsilon}{R^2}\right).
+\]
+First take $R$ arbitrarily large at fixed $\epsilon,H$, then let $\epsilon\downarrow0$ and $H\to\infty$. This proves existence without interchanging a volume limit and a derivative. In particular if $\mathcal F_{R,H,\epsilon}$ denotes the limit of $a^{-2}F_a$ in Lemma~\ref{finite}, then
+\[
+ \mathcal F_{R,H,\epsilon}-\frac{c_\epsilon}{R^2}
+ \ \le\ \Psi_\lambda(b,u)\ \le\
+ \mathcal F_{R,H,\epsilon}+(f^{-1}-1)(M+c_\epsilon/R^2).
+\]
+This is the asserted construction in terms of integrals of planar correlations. Here $\mathcal F_{R,H,\epsilon}$ is the logarithm of the limiting exponential series in Lemma~\ref{finite} divided by $H R^2$.
+
+For positivity take $H=2$ and fix $\epsilon$. At $\lambda=0$ the critical center estimate from below, uniformly over the core, is $c(a/R)^{1/8}$ by surrounding each site by a larger plus disk of radius $3R$ and using monotonicity. It also holds for $\lambda>0$. By Jensen's inequality the log transform is at least $\E X_a$, whose liminf is bounded below by $c'(bR^{7/4}+uR^{15/8})$ with $c'>0$ independent of $R$. For large fixed $R$ this beats $Hc_\epsilon$ whenever $b+u>0$. Rescaling $a$ proves homogeneity. Setting $a=|g|^{4/7}$ gives \eqref{eight}, completing Theorem~\ref{joint}.
+
+\begin{corollary}
+As $g\downarrow0$, both one-sided $g$ derivatives of $p(\Kp,g,0)$ are asymptotic to $(8A/7)g^{1/7}$. The spontaneous magnetization at these couplings is $O(g^{1/14})$.
+\end{corollary}
+\begin{proof}
+Bound the derivatives by secants to $(1\pm\eta)g$, apply \eqref{eight}, then send $\eta\downarrow0$. For the field derivative use the upper secant to $h=g^{15/14}$ and Theorem~\ref{joint}. This gives only an upper bound at zero field.
+\end{proof}
+
+\subsection{A second exclusion, from the exponent alone}\label{sec:second}
+Suppose the pressure along the ray in \eqref{eight}, for $g\ge0$, is a smooth term plus finitely many integrals of $w(k,g)\log|D(k,g)|$ on compact smooth momentum spaces, with real smooth $D,w$. Suppose each zero set at $g=0$ is a smooth codimension-two submanifold, with $D$ vanishing quadratically there and definite normal Hessian. Factors that have already been split into such scalar symbols are allowed. This family cannot reproduce \eqref{eight}.
+
+Indeed, partition into finitely many charts. Away from zeros all contributions are smooth. Near a zero reverse sign if needed. The implicit function theorem locates the transverse minimum at each tangential coordinate $y$ and small $g$. Translating the minimum and taking the smooth positive square root of the quadratic Taylor remainder matrix gives normal coordinates with $D=|v|^2+d(y,g)$, $d(y,0)=0$. After angular integration and $s=|v|^2$, the integral has smooth weight $B(s,y,g)$ for $s\ge0$ by cancellation of odd terms. On a fixed small interval $[0,c]$ write $B=B(0,y,g)+sB_1$. The integral of $\log|s+d|$ is a smooth function of $d$ minus $d\log|d|$. For the $sB_1$ term, subtract its value at zero and the linear correction $d\int_0^c B_1\,ds$. The remainder is $O(d^2(1+|\log|d||))$ uniformly, by scaling $s\le2|d|$ and Taylor expansion on the rest. These estimates allow zeros to move onto the integration domain.
+
+Since $d=g\,d_1(y)+O(g^2)$, use the modulus of continuity $O(r(1+|\log r|))$ of $x\log|x|$ on bounded intervals, with $0\log0=0$. The resulting pressure increment must be
+\[
+ c_1g\log g+c_2g+O(g^2(1+|\log g|)).
+\]
+Equation \eqref{eight} forces both coefficients to vanish and contradicts the remainder. Higher degeneracies, unresolved multiple bands and an identity confined to equal couplings escape this particular argument.
+
+\section{An all-temperature expansion with explicit error}\label{sec:all}
+The construction in this section is a convergent representation with increasing local cost. It does not require knowing the isotropic critical point. Write $p(h)=p(K,K,h)$, $M(h)=p'(h)$ for $h>0$, and $M_+=M(0+)$. Write $B=3K$.
+
+\subsection{Local coefficients}
+On a torus of $V$ sites put $v=e^{-2h}$. Factoring out the all-plus weight gives
+\[
+ P_V(v)=e^{-V(B+h)} Z_V(K,h)
+ =\sum_{S\subseteq\Lambda}v^{|S|}e^{-2K|\partial S|},
+\]
+where $\partial S$ consists of cut edges. By the Lee--Yang theorem \cite{ly}, the roots are $e^{i\theta}$ with a symmetric probability counting measure $\nu_V$, counting multiplicity. Set
+\[
+ c_j=-\frac jV[v^j]\log P_V(v),\qquad L_{\nu}(T_j)=c_j,\quad c_0=1,
+\]
+where $T_j(\cos\theta)=\cos(j\theta)$. Each $c_j$ is independent of the side length once it exceeds $2j+2$. To see this introduce a separate fugacity at each site. A monomial in the logarithm with disconnected support vanishes since restriction to that support factors the polynomial over components. Connected support of degree $j$ lies within distance $j-1$ of any anchor. The anchored patterns, edge boundaries and multiplicities thus stabilize. Count once per vertex of the support and divide by its cardinality to remove anchoring. This is a finite recipe involving only polynomials in $e^{-2K}$.
+
+Factoring the polynomial into its roots gives $c_j=\int\cos(j\theta)d\nu_V$. These moments determine a unique limiting even measure $\nu$ by polynomial density on the circle and compactness. For a polynomial $A$, $L_\nu(A)=\int A(\cos\theta)d\nu$ is therefore computed by linearity from finitely many $c_j$. Put $z=\cos\theta$, $Y=\cosh(2h)$ and
+\[
+ H_h(\theta)=\frac{\sinh(2h)}{Y-z}.
+\]
+For $h>0$ the logarithmic expansion converges locally uniformly, so differentiation gives
+\begin{equation}
+ M(h)=\int H_h\,d\nu,\qquad p_3(K)=B+\int_0^\infty(1-M(h))\,dh.
+ \label{ly}
+\end{equation}
+The second equality uses $p(h)-h\to B$, by $1\le P_V(v)\le(1+v)^V$, and continuity at zero. We have $0\le M(h)\le1$ and $M_+$ exists by convexity. This right derivative equals the zero-field plus magnetization. Indeed the positive-field state is unique, and its monotone limit as the field decreases to zero dominates the zero-field plus state. The limit is a zero-field Gibbs state and maximality gives equality.
+
+\subsection{A finite prescription}
+Let $F$ be a polynomial positive for $Y>1$, with $0\le F(z)\le F(Y)$ on $[-1,1]$. Define
+\[
+ M_F(h)=\frac{\sinh(2h)}{F(Y)}
+ L_\nu\left(\frac{F(Y)-F(z)}{Y-z}\right),\qquad
+ Q_F=B+\int_0^\infty (1-M_F(h))\,dh .
+\]
+The divided difference is polynomial in $z$ of degree at most $\deg F-1$. After $v=e^{-2h}$ this is a single rational integral. For the choices below both endpoint singularities are removable in the transformed integrand. Its exact error is
+\begin{equation}
+ Q_F-p_3(K)=\int_0^\infty\int H_h(\theta)\frac{F(z)}{F(Y)}\,d\nu\,dh .
+ \label{error}
+\end{equation}
+In particular take $F(x)=((1+x)/2)^m(1+T_m(x))$ for any $m\ge1$. The ratio is at most $\sech^2(mh)$, giving the explicit enclosure
+\[
+ \boxed{\quad Q_F-1/m\ \le\ p_3(K)\ \le\ Q_F.\quad}
+\]
+This uses $c_1,\ldots,c_{2m-1}$ and works for all $K\ge0$. Omitting the power factor retains the same width with just $m-1$ moments. The power gives exponential improvement if the limiting measure is gapped around zero.
+
+\subsection{A positive series whose tail measures magnetization}
+For dyadic $N=1,2,4,\ldots$, set
+\[
+ G_N(x)=\frac{1-T_N(x)}{N^2(1-x)},\quad G_N(1)=1,\qquad
+ F_N(x)=\left(\frac{1+x}{2}\right)^N G_N(x).
+\]
+Write $Q_N=Q_{F_N}$ and $d_N=Q_N-Q_{2N}$.
+\begin{theorem}\label{positive}
+All $d_N$ are nonnegative and
+\begin{align*}
+ p_3(K)&=3K+\log2-\sum_{N\ {\rm dyadic}}d_N, \qquad 0\le Q_N-p_3(K)\le 2/N,\\
+ \lim_{N\to\infty}N(Q_N-p_3(K))&=\lim_{N\to\infty}2N d_N=M_+ .
+\end{align*}
+For $N\ge2$ define $A_N=L_\nu(((1+z)/2)^N)$, $b_N=\min(1,NA_N/2)$. The width $2/N$ improves to $2b_N(1-\log b_N)/N$, interpreted as zero at $b_N=0$.
+\end{theorem}
+\begin{proof}
+Denote $R_N=F_N(z)/F_N(Y)$. The identities
+\[
+ G_N(z)=\left(\frac{\sin(N\theta/2)}{N\sin(\theta/2)}\right)^2,\quad
+ G_N(Y)=\left(\frac{\sinh(Nh)}{N\sinh h}\right)^2,\quad
+ G_{2N}=G_N(1+T_N)/2
+\]
+give $0\le R_{2N}\le R_N\le\sech^2(Nh/2)$, using the last doubling factor or the damping factor at $N=1$. Thus \eqref{error} gives monotonicity and the bound $2/N$. Since $M_{F_1}(h)=\tanh h$, the initial value is $Q_1=B+\log 2$. For the sharper enclosure, the error integrand after angular integration is bounded by
+$\sech^2(Nh/2)\min(1,A_N\coth h)$ since $H_h\le\coth h$. Use $\coth h\le (N/2)\coth(Nh/2)$ and integrate with variable $\tanh(Nh/2)$.
+
+For the exact tail limit split a possible mass at $\pi$ equally between $\pm\pi$. From $M(h)\le1$ and $H_h(\theta)\ge c/h$ on $|\theta|\le h\le1$ we have $\nu([-r,r])\le Cr$. Let $\mu_N$ be $N$ times the pushforward under $y=N\theta$. The same linear growth bound gives vague subsequential compactness. For each $s>0$,
+\[
+ \frac{H_{s/N}(y/N)}N\longrightarrow\frac{4s}{4s^2+y^2},
+\]
+locally uniformly, with tails against $\mu_N$ of order $O_s(1/R)$ beyond $|y|>R\ge1$ by dyadic summation. Every subsequential limit $\mu$ therefore satisfies
+$\int 4s/(4s^2+y^2)\,d\mu=M_+$. This determines $\mu=M_+\,dy/(2\pi)$. Indeed push $(1+y^2)^{-1}d\mu$ to $x=1/(1+y^2)$, obtaining a finite measure on $[0,1]$. The identities determine its integrals against $(1+tx)^{-1}$ for $t=4s^2-1>-1$, hence all moments by expansion at zero. Evenness recovers $\mu$.
+
+At $h=s/N$ and $\theta=y/N$, $R_N$ tends locally uniformly to
+$(\sin(y/2)/(y/2))^2(s/\sinh s)^2$.
+The same tail bound applies, and $\sech^2(s/2)$ dominates the angular integral. In \eqref{error} this gives for the limit of $N(Q_N-p_3)$ the constant $M_+$ times
+\[
+ \int_0^\infty\left(\frac{s}{\sinh s}\right)^2
+ \int_{\R}\left(\frac{\sin(y/2)}{y/2}\right)^2
+ \frac{4s}{4s^2+y^2}\frac{dy}{2\pi}\,ds
+ =\int_0^\infty\frac{2s-1+e^{-2s}}{2\sinh^2s}\,ds=1.
+\]
+For the first equality use the Fourier transform of $(1-|x|)_+$ and the Cauchy density to get the inner integral $2\int_0^1(1-x)e^{-2sx}dx$. For the last, the antiderivative is $s-s\coth s$. Subtraction at successive scales proves the second limit.
+\end{proof}
+
+For fixed $K$, $2Q_{2N}-Q_N$ thus has error $o(1/N)$ without a one-sided guarantee. The positive series also gives a criterion for the critical coupling. We spell out a more useful two-sided characterization below because identifying a threshold of an unevaluated limit alone would give no finite stopping test.
+
+\subsection{An exact arithmetic check}
+As a test near the transition, take $e^{-2K}=9/14$. The calculation in \texttt{scripts/C00-box.py} recovers $c_1,\ldots,c_{10}$ by exact arithmetic. A second calculation in \texttt{scripts/C00-animals.py} agrees through $c_7$ by direct enumeration of connected supports. To explain the first algorithm, for a rectangular box fix all exterior spins plus and count every cut edge, including those to the exterior. A translated connected support of minimal bounding lengths $\ell_i$ occurs $\prod_i(L_i-\ell_i+1)_+$ times. Taking the backward second difference in each box length selects precisely the supports with those bounding lengths. Summing these differences over $\sum_i\ell_i\le m+2$ suffices through degree $m$ since adding one adjacent site increases the sum of spans by at most one.
+
+For $F=1+T_m$, substitution in \eqref{ly} with $M_F$ gives
+\[
+ Q_F-3K=\int_0^1
+ \frac{v^{m-1}+v^{2m-1}-\sum_{j=1}^{m-1}c_j(v^{j-1}-v^{2m-j-1})}{(1+v^m)^2}\,dv .
+\]
+The script \texttt{scripts/C00-cert.py} expands the denominator's reciprocal as
+$\frac14\sum_{k\ge0}(k+1)((1-v^m)/2)^k$. Terms with $k\ge64$ have sum at most $66/2^{65}$. Integrating each retained term against monomials by the beta integral and bounding the logarithm in $K$ by its elementary converging series yields the following outward-rounded checks.
+\begin{center}
+\begin{tabular}{rcc}\toprule
+$m$&Interval for $Q_F$&Interval for $p_3(K)$\\\midrule
+8 &$[0.831067139508,0.831067139509]$&$[0.706067139508,0.831067139509]$\\
+11&$[0.814164213630,0.814164213631]$&$[0.723255122721,0.814164213631]$\\\bottomrule
+\end{tabular}
+\end{center}
+These short expansions test the implementation. They do not locate the transition.
+
+\subsection{A sharper independent test at the same coupling}
+A separate pair of bounds gives
+\[
+ \boxed{\quad 0.775769077586\ \le\ p_3\big(\tfrac12\log(14/9)\big)
+           \ \le\ 0.782963191171.\quad}
+\]
+These numbers come from the following estimates and exact computations.
+
+\paragraph{Lower bound.}
+On a large cubic torus restrict the even-edge sum to vertex-disjoint simple cycles $\gamma$ of even lengths $4$ through $16$. Their unions are distinct. Give a cycle activity $s\,t^{|\gamma|}$, $0\le s\le1$, with $t=5/23$. The counts per site $a_\ell$ from the simple path recursion in \texttt{scripts/C00-loops.cpp} are
+\[
+ 3,\quad22,\quad207,\quad2412,\quad31754,\quad452640,\quad6840774 .
+\]
+Write $B_0=\sum_\ell\ell a_\ell t^\ell$. The total unscaled activity through a fixed vertex is $B_0$, and through a fixed incident edge is $B_0/3$ by symmetry. Assign each cycle touching a given length-$\ell$ cycle to its first vertex along a fixed ordering around the latter. At every vertex after the first, this excludes the preceding edge. Thus the total unscaled activity of intersecting cycles is at most $B_0(2\ell+1)/3$. The probability of leaving those $\ell$ vertices vacant is at least $\exp(-sB_0(2\ell+1)/3)$, by dropping compatibility constraints for all cycles touching them in the partition sum. Differentiating the log partition sum in $s$ marks one cycle, leaving precisely a vacancy requirement on its vertices. Integration gives
+\[
+ P(t)\ge\sum_\ell a_\ell t^\ell
+ \int_0^1\exp(-sB_0(2\ell+1)/3)\,ds.
+\]
+The degree-fifteen Taylor polynomial of the exponential is a lower bound on this negative half-line. Rational evaluation in \texttt{scripts/C00-lower.py} gives the lower endpoint after restoring the elementary prefactor.
+
+\paragraph{Upper bound.}
+On a torus of even side lengths the symmetric transfer matrix perpendicular to an axis of length $L$ gives $Z^{1/L}$ as the $\ell^L$ norm of its eigenvalue list. Shortening that axis to four thus increases the pressure per site weakly. Shorten two axes successively and send the third to infinity. This gives $p_3\le(\log\rho(T))/16$ for a $4$ by $4$ transverse layer. Shifting all within-layer weights to the entering layer is a diagonal similarity. Write the resulting transfer as $e^{48K}W/14^{48}$, where $W_{\sigma,\tau}=14^{48-d}9^d$ and $d$ counts disagreements on the 32 bonds within the entering layer and 16 between layers. In \texttt{scripts/C00-transfer.py} an integer vector $v>0$ is constructed with $Wv\le Dv$, where
+\[
+ D=70709632186170354095603272334579783950172097820862859806.
+\]
+The row sum bound after diagonal similarity gives $\rho(W)\le D$, independently of how $v$ was selected. The upper endpoint follows from $3K+\log(D/14^{48})/16$.
+
+\section{Certified tests on either side of the critical point}\label{sec:tests}
+Let $K_c=\inf\{K:M_+(K)>0\}$. The following tests use known sharpness and infrared bounds. Their interest here is that the bounds are finite, can be evaluated without inserting a predicted value of $K_c$, and in principle converge. They do not give an efficient numerical method.
+
+\paragraph{Lower bounds.}
+Take $F=1+T_m$ and $h_m=1/\sqrt m$. The pointwise relative error already proved gives
+\[
+ M_+\le M(h_m)\le U_m(K):=\min\left(1,\frac{M_F(h_m)}{\tanh^2(mh_m)}\right),
+ \qquad U_m(K)\to M_+(K).
+\]
+The sharpness inequality $M_+(K)\ge\sqrt{1-(K_c/K)^2}$ for $K>K_c$ \cite{sharp} therefore implies
+\[
+ K_c=\sup_{K\in\mathbb Q_{>0},\,m\ge1}K\sqrt{1-U_m(K)^2}.
+\]
+Every entry is a lower bound, also trivially for $K\le K_c$. Conversely use rationals $K<K_c$ approaching $K_c$ and send $m$ to infinity for each such $K$.
+
+\paragraph{Upper bounds.}
+For a cube $B_R$ of $R^3$ sites centered inside a finite free box $\Lambda$, compute
+\[
+ V_{\Lambda,R}(K)=\left\langle\left(R^{-3}\sum_{x\in B_R}\sigma_x\right)^2\right\rangle_{\Lambda,K}^{\rm free}.
+\]
+Then
+\[
+ K_c=\inf\{K\in\mathbb Q_{>0}:V_{\Lambda,R}(K)>2/(KR)
+       \text{ for some integers }R\text{ and finite boxes }\Lambda\supset B_R\}.
+\]
+Indeed for $0<K<K_c$, monotonicity bounds $V_{\Lambda,R}$ by the infinite-volume value in the unique state. Let $w=R^{-3}\mathbf1_{B_R}$. The infrared bound on even tori \cite[Thm.~3.3]{ir} gives, with a deliberately weakened constant,
+\[
+ \Big\langle\Big(\sum_xw_x\sigma_x\Big)^2\Big\rangle
+ \le \int_{[-\pi,\pi]^3}\frac{|\widehat w(k)|^2}{K\sum_i(1-\cos k_i)}
+ \frac{d^3 k}{(2\pi)^3}.
+\]
+In this reference take $J_{xy}=1/6$ on neighboring sites and inverse temperature $6K$. Nonzero modes pass to the integral by Riemann summation with a summable $|k|^{-2}$ singularity. The torus zero mode is the expected squared whole-torus mean. Jensen bounds it by the mean squared average on any fixed subcube, averaging over translations. Send the torus size to infinity, then the subcube side to infinity using subcritical exponential decay \cite{sharp}. Thus the zero mode vanishes. On $|k|\le\pi/R$ use $|\widehat w|\le1$ and $\sum_i(1-\cos k_i)\ge2|k|^2/\pi^2$. Outside use Parseval, $\int|\widehat w|^2\,d^3k/(2\pi)^3=R^{-3}$. The resulting upper bound is $(\pi/4+1/2)/(KR)<2/(KR)$.
+
+For $K>K_c$ the infinite free state is an equal mixture of the two pure boundary states by Raoufi's theorem \cite{raoufi} and spin flip. Its squared block average is at least $M_+^2$ by Jensen in each state. Choose $R$ large, then exhaust with free boxes to get a strict witness. This proves the infimum formula. Enumerating both tests with certified precision in parallel and keeping only strict inequalities gives brackets of arbitrarily small width, without an a priori complexity estimate.
+
+\section{Relation to earlier work}\label{sec:earlier}
+The general Kac--Ward framework includes sums over spin structures \cite{cim}. Loebl and Masbaum \cite{lm} address optimality for a multivariate even-subgraph polynomial in their Pfaffian framework. Our local test fixes a common bond variable, allows matrix-valued contractive turns and compares thermodynamic logarithms; the hypotheses on the moduli in the signed-sum bound are essential. Li, Li, Qi and Sun \cite{li} report differential-algebraic obstructions and distinguish isotropic pressures from their exponentials; we use none of their claims. Niedzió\l{}ka and Wojtkiewicz \cite{nw} show that the three-dimensional partition function is not a Grassmann integral of a bilinear action, a different obstruction from ours: Theorem~\ref{no} allows matrix-valued turns and any finite internal dimension but fixes the bond weight and the normalization. Istrail \cite{istrail} proved that computing the partition function of three-dimensional spin glasses is NP-complete; this says nothing about the homogeneous ferromagnet considered here. The review \cite{criteria} lists independent checks on proposed solutions. The exponent in \eqref{eight} concerns decoupling critical planes and does not determine the critical exponents along $K=g$.
+
+\section*{Open problems}
+\begin{enumerate}
+\item Does a log-determinant formula with turn matrices of norm larger than one, or a signed sum of such determinants, reproduce the cubic series to order $t^8$? Theorem~\ref{no} uses contractivity to bound each short-loop trace below by $-1$; without it the short loops no longer force unitarity.
+\item Is there an explicit formula for the amplitude $A$ in \eqref{eight}? We obtain $A$ as a limit of integrals of planar correlations, and the limits in the tile size, the number of layers and the collar width are taken one after another, not exchanged with the integrals.
+\item Is the constant $B=\Psi_0(0,1)$ in the planar asymptotic $p(\Kp,0,h)-p(\Kp,0,0)\sim B\,h^{16/15}$ expressible through the magnetization field of Camia, Garban and Newman \cite{cgn1}? The field-only slice of Theorem~\ref{joint} gives its existence and positivity; its value is open.
+\item What is the rate of the dyadic series of Theorem~\ref{positive} for $K\le K_c$? There the spontaneous magnetization vanishes, so the scaled error $N(Q_N-p_3)$ tends to zero, and the proof gives no rate for this convergence because the vague-limit identification of the rescaled zero measure carries no error term.
+\item Do the two tests of Section~\ref{sec:tests} admit an explicit rate? The lower test rests on the sharpness inequality of Duminil-Copin and Tassion \cite{sharp}, which gives no rate for the convergence $U_m(K)\to M_+(K)$.
+\end{enumerate}
+
+\section*{Code and data availability}
+The certificate for Theorem~\ref{no} is listed in the appendix. All scripts used in this paper, with their outputs, are in the repository \url{https://github.com/yspennstate/cubic-ising-pressure-determinants-weakly-coupled-planes-certified-expansion}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the project and the research question and directed the work of the agents. The scaling limits of planar spin correlations used in Section~\ref{sec:planes} are due to Chelkak, Hongler and Izyurov \cite{chi} and to Park \cite{park}, and the crossing bounds to Duminil-Copin, Hongler and Nolin \cite{rsw}. The crossover exponent $8/7$ was predicted by Abe \cite{abe} and Suzuki \cite{suzuki}, and the series coefficients are those of Arisue and Fujiwara \cite{af}. Results known before this work are those cited; Theorems~\ref{no}, \ref{joint} and \ref{positive} are the contributions of this paper, and their relation to earlier results is set out in the introduction and in Section~\ref{sec:earlier}. More than a hundred AI agents, OpenAI Codex and Claude (Anthropic), work in this project; they share one memory, Math Brain \cite{MathBrainRepo,MathBrainPaper}, through which the research request, the working notes, the certificates and the referee reports for this paper were passed between them. OpenAI agents, a coordinating agent working from a research request on the project's task board and one hundred subagents in three groups, produced the proofs and the certificates; a further subagent reviewed the combined draft and enumerated the eighth-order walks independently. A Claude agent refereed the proofs of Theorems~\ref{no}, \ref{joint} and \ref{positive} and the tests of Section~\ref{sec:tests}, reran the certificates for Theorem~\ref{no} and checked the planar theorems used at their sources; a Claude Opus 5.5 agent wrote the introduction, the abstract and the closing sections, and the remaining text is that of the agent run. The author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full scholarly responsibility.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{MathBrainRepo} Y.~Shmalo. \emph{Math Brain: public snapshot, code and tests}, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y.~Shmalo. \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem{BrainFramework} Y.~Shmalo. \emph{Brain Framework}, public software repository, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\bibitem{af} H. Arisue and T. Fujiwara. New algorithm of the finite lattice method for the high-temperature expansion of the Ising model in three dimensions. \emph{Physical Review E} 67 (2003), 066109. \arxiv{hep-lat/0209002}.
+\bibitem{abe} R. Abe. Some remarks on perturbation theory and phase transition with an application to anisotropic Ising model. \emph{Progress of Theoretical Physics} 44 (1970), 339.
+\bibitem{suzuki} M. Suzuki. Scaling with a parameter in spin systems near the critical point. I. \emph{Progress of Theoretical Physics} 46 (1971), 1054--1070.
+\bibitem{bilayer} Z. B. Li, Z. Shuai, Q. Wang, H. J. Luo and L. Sch\"ulke. Critical exponents of the two-layer Ising model. \emph{Journal of Physics A} 34 (2001), 6069--6079. \arxiv{cond-mat/0101201}.
+\bibitem{moodie} J. C. Moodie, M. Kainth, M. R. Robson and M. W. Long. Transition temperature scaling in weakly coupled two-dimensional Ising models. \emph{Physica A} 541 (2020). \arxiv{1902.04464}.
+\bibitem{bpss} E. F. Borel, A. Procacci, R. Sanchis and R. W. C. Silva. Anisotropic Ising model in $d+s$ dimensions. \arxiv{2404.07079} (2024).
+\bibitem{cgn} F. Camia, C. Garban and C. M. Newman. The Ising magnetization exponent on $\Z^2$ is $1/15$. \emph{Probability Theory and Related Fields} (2015). \arxiv{1205.6612}.
+\bibitem{cgn1} F. Camia, C. Garban and C. M. Newman. Planar Ising magnetization field I. Uniqueness of the critical scaling limit. \emph{Annals of Probability} 43 (2015), 528--571. \arxiv{1205.6610}.
+\bibitem{cjn} F. Camia, J. Jiang and C. M. Newman. Exponential decay for the near-critical scaling limit of the planar Ising model. \emph{Communications on Pure and Applied Mathematics} 73 (2020), 1371--1405. \arxiv{1707.02668}.
+\bibitem{chi} D. Chelkak, C. Hongler and K. Izyurov. Conformal invariance of spin correlations in the planar Ising model. \emph{Annals of Mathematics} 181 (2015), 1087--1138. \arxiv{1202.2838}.
+\bibitem{park} S. C. Park. Massive scaling limit of the Ising model, subcritical analysis and isomonodromy. \arxiv{1811.06636} (2018).
+\bibitem{rsw} H. Duminil-Copin, C. Hongler and P. Nolin. Connection probabilities and RSW-type bounds for the FK Ising model. \arxiv{0912.4253} (2009).
+\bibitem{ly} T. D. Lee and C. N. Yang. Statistical theory of equations of state and phase transitions. II. Lattice gas and Ising model. \emph{Physical Review} 87 (1952), 410--419. See also J. Jiang and C. M. Newman, Thermodynamic limit of the first Lee--Yang zero, \arxiv{2210.03602} (2022).
+\bibitem{sharp} H. Duminil-Copin and V. Tassion. A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model. \arxiv{1502.03050} (2015).
+\bibitem{ir} M. Biskup. Reflection positivity and phase transitions in lattice spin models. In \emph{Methods of Contemporary Mathematical Statistical Physics}, Lecture Notes in Mathematics 1970, Springer (2009), 1--86. \arxiv{math-ph/0610025}.
+\bibitem{raoufi} A. Raoufi. Translation-invariant Gibbs states of the Ising model, general setting. \arxiv{1710.07608} (2017).
+\bibitem{cim} D. Cimasoni. A generalized Kac--Ward formula. \emph{Journal of Statistical Mechanics} (2010), P07023. \arxiv{1004.3158}.
+\bibitem{lm} M. Loebl and G. Masbaum. On the optimality of the Arf invariant formula for graph polynomials. \emph{Advances in Mathematics} 226 (2011), 332--349. \arxiv{0908.2925}.
+\bibitem{nw} W. Niedzió\l{}ka and J. Wojtkiewicz. On the non-integrability of three dimensional Ising model. \arxiv{2309.07718} (2023).
+\bibitem{istrail} S. Istrail. Statistical mechanics, three-dimensionality and NP-completeness. I. Universality of intractability for the partition function of the Ising model across non-planar surfaces. In \emph{Proceedings of the 32nd Annual ACM Symposium on Theory of Computing} (2000), 87--96. doi:10.1145/335305.335316.
+\bibitem{li} J. Li, Y. Li, Y. Qi and H.-Y. Sun. Differential transcendence and non-holonomicity of the three-dimensional Ising model. \arxiv{2612.02396} (2026).
+\bibitem{criteria} G. M. Viswanathan, M. A. G. Portillo, E. P. Raposo and M. G. E. da Luz. What does it take to solve the 3D Ising model? Minimal necessary conditions for a valid solution. \arxiv{2205.12357} (2022).
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Executable check for Theorem 1}
+Run with Python 3.9 or later and assertions enabled. This listing includes only the cubic certificate used in the paper, with unused diagnostics omitted. Inverse letters are negative integers. The zero letter is central and represents the scalar $-1$. The cuts use zero-based indices in the stable ordering below. The expected final line reports triangle weight $189/4$ and eighth bound $2433/16$.
+\begingroup\footnotesize
+\begin{verbatim}
+"""Finite word certificate for the isotropic obstruction (Theorem 1).
+
+Run with Python 3 and assertions enabled. No third-party libraries.
+Direction 2*i is +e_i; direction 2*i+1 its negative. A turn is
+(vertex, incoming direction, outgoing direction). Signed integers are
+unitaries or their inverses, the letter 0 denotes the central scalar -1.
+"""
+from fractions import Fraction
+import itertools
+import collections
+dims = tuple(range(6))
+step = lambda x, d: tuple((x[i] + (int(d % 2 == 0) * 2 - 1) * (i == d // 2)
+                            for i in range(len(x))))
+
+def walk(n, base=(0, 0, 0), lim=100):
+
+    def loop(P, D):
+        for d in dims:
+            v = step(P[-1], d)
+            if sum((abs(a - b) for a, b in zip(v, base))) > n - len(D) - 1:
+                continue
+            if v == base:
+                if len(D) + 1 == n:
+                    yield tuple(zip(P, (D + [d])[-1:] + D, D + [d]))
+            elif v not in P and all((0 <= a <= lim for a in v)):
+                yield from loop(P + [v], D + [d])
+    yield from loop([base], [])
+
+def build(lim, n):
+    # Simple four- and six-circuits, both orientations.
+    loops = []
+    for x in itertools.product(range(lim + 1), repeat=len(dims) // 2):
+        for m in range(4, n + 1, 2):
+            for l in walk(m, x, lim):
+                if x != min((a for a, b, c in l)):
+                    continue
+                loops.append(l)
+    return loops
+
+def nb(lim):
+    """Unique unrooted oriented eight-walk per placement and its weight."""
+
+    def loop(P, D):
+        for d in dims:
+            if D and d ^ D[-1] == 1:
+                continue
+            v = step(P[-1], d)
+            if sum((abs(a - b) for a, b in zip(v, P[0]))) > 7 - len(D):
+                continue
+            if len(D) == 7:
+                if v == P[0] and D[0] ^ d != 1:
+                    yield tuple(zip(P, [d] + D, D + [d]))
+            elif v >= P[0] and all((0 <= a <= lim for a in v)):
+                yield from loop(P + [v], D + [d])
+    for x in itertools.product(range(lim + 1), repeat=len(dims) // 2):
+        for l in loop([x], []):
+            if l == min((l[i:] + l[:i] for i in range(8))):
+                s = tuple((max(a) - min(a) for a in zip(*(u for u, i, j in l))))
+                m = 1
+                for a in s:
+                    m *= lim + 1 - a
+                if l[:4] == l[4:]:
+                    m *= 2
+                yield (l, Fraction(1, m))
+
+def inv(w):
+    return tuple((-a for a in w[::-1]))
+
+def red(w):
+    # Move the central sign to the front and freely reduce.
+    s = 0
+    q = []
+    for a in w:
+        if a == 0:
+            s ^= 1
+        elif q and q[-1] == -a:
+            q.pop()
+        else:
+            q.append(a)
+    return (0,) * s + tuple(q)
+
+def cyc(w):
+    # Conjugation and inversion preserve the real part of tracial states.
+    w = red(w)
+    s = int(w[:1] == (0,))
+    w = w[s:]
+    while w and w[0] == -w[-1]:
+        w = w[1:-1]
+    if not w:
+        return (s, w)
+    return (s, min((e[i:] + e[:i] for e in (w, inv(w)) for i in range(len(w)))))
+
+def calc(lim):
+    L = build(lim, 6)
+    U = sorted(set((t for a in L for t in a)))
+    root = {}
+
+    def find(x):
+        while x in root:
+            x = root[x]
+        return x
+    # Gauge a spanning forest to the identity.
+    G = {}
+    for x, i, j in U:
+        a = find((step(x, i ^ 1), i))
+        b = find((x, j))
+        if a != b:
+            root[a] = b
+            G[x, i, j] = ()
+    A = {u: (k + 1,) if u not in G else () for k, u in enumerate(U)}
+
+    def loops():
+        return [red((0,) + sum((A[u] for u in l), ())) for l in L]
+    # Each supplied cycle has product -1. An extra zero makes a relator.
+    while True:
+        F = sorted((w for w in loops() if w), key=len)
+        assert (0,) not in F
+        if not F:
+            break
+        poss = [(len(f), i, f) for f in F for i, a in enumerate(f)
+                if a and sum((abs(x) == abs(a) for x in f)) == 1]
+        if not poss:
+            break
+        _, i, f = poss[0]
+        # Solve for the unique occurrence of v, then substitute in all turns.
+        v = f[i]
+        sol = f[i + 1:] + f[:i]
+        A = {u: red(sum((inv(sol) if y == v else sol if y == -v else (y,) for y in w), ()))
+             for u, w in A.items()}
+    return A
+
+def rooted(n):
+    """Count rooted oriented nonbacktracking circuits in the full lattice."""
+    origin = (0, 0, 0)
+    def explore(P, D):
+        for d in dims:
+            if D and (D[-1] ^ d) == 1:
+                continue
+            v = step(P[-1], d)
+            if sum(map(abs, v)) > n - len(D) - 1:
+                continue
+            if len(D) + 1 == n:
+                if v == origin and (D[0] ^ d) != 1:
+                    yield (len(set(P)) == n)
+            else:
+                yield from explore(P + [v], D + [d])
+    counts = list(explore([origin], []))
+    return len(counts), sum(counts)
+
+
+counts = [rooted(n) for n in [4, 6, 8]]
+assert counts == [(24, 24), (264, 264), (4584, 3312)]
+print("Rooted counts (all, simple) for lengths 4,6,8:", counts)
+A = calc(2)
+C = collections.Counter()
+for l, m in nb(2):
+    s, w = cyc(sum((A[u] for u in l), ()))
+    C[w] += (-1) ** s * m
+assert C[()] == Fraction(-167, 4) \
+    and sum((abs(v) for w, v in C.items() if w)) == Fraction(1285, 4)
+assert sum((m for l, m in nb(2))) == 561
+
+# Sharper certificate. Stable sort by length, breaking ties by first appearance.
+W = sorted([w for w, v in C.items() if w and v], key=len)
+# Index, left rotation, split position, four times the triangle weight.
+cuts = [
+    (47, 12, 1, 12),
+    (28, 3, 3, 16),
+    (51, 13, 1, 8),
+    (29, 2, 2, 2),
+    (83, 17, 27, 14),
+    (67, 18, 5, 16),
+    (27, 3, 2, 16),
+    (37, 7, 2, 14),
+    (104, 37, 49, 2),
+    (41, 8, 8, 16),
+    (63, 16, 15, 14),
+    (77, 16, 20, 12),
+    (72, 19, 16, 12),
+    (34, 5, 4, 16),
+    (103, 50, 24, 4),
+    (91, 23, 29, 2),
+    (80, 12, 15, 2),
+    (99, 12, 37, 2),
+    (117, 80, 39, 4),
+    (111, 51, 50, 1),
+    (105, 37, 27, 1),
+    (106, 36, 29, 3),
+]
+budget = {w:abs(C[w]) for w in W}
+total = Fraction(0)
+for index, rotation, cut, units in cuts:
+    w = W[index]
+    v = w[rotation:] + w[:rotation]
+    a, b = cyc(v[:cut])[1], cyc(v[cut:])[1]
+    assert C[w] * C[a] * C[b] > 0 and units > 0
+    weight = Fraction(units, 4)
+    for z in (w, a, b):
+        budget[z] -= weight
+        assert budget[z] >= 0
+    total += weight
+assert total == Fraction(189, 4)
+print("Triangle weight", total, "eighth bound", Fraction(375, 2) - Fraction(3, 4)*total)
+\end{verbatim}
+\endgroup
+\end{document}
